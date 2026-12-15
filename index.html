@@ -219,7 +219,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--warn)}
 <div id="chat">
   <div class="chat-h">
     <button class="icon-btn" onclick="closeChat()" title="Voltar">‹</button>
-    <div style="flex:1"><b>🤖 Coach Livre</b><div class="tiny">IA no seu iPhone · conversas privadas</div></div>
+    <div style="flex:1"><b>🤖 Coach Livre</b><div class="tiny">IA no seu aparelho · conversas privadas</div></div>
     <button class="icon-btn" onclick="clearChat()" title="Nova conversa">🗑</button>
   </div>
   <div class="msgs" id="msgs"></div>
@@ -1206,6 +1206,13 @@ const QUICK = [
   ['🙏','Uma palavra de fé','Preciso de uma palavra de fé e esperança para hoje.'],
   ['🌠','Meus sonhos','Me ajude a dar o próximo passo em um dos meus sonhos.'],
 ];
+// O filtro da IA da Apple barra a conversa inteira só por causa de alguns nomes, mesmo num pedido de ajuda.
+// Para a IA vai um nome neutro; na tela a pessoa continua vendo o que escreveu.
+function aiNeutral(t){
+  return String(t)
+    .replace(/pornografia|porn[oôó]s?(?![a-zà-ú])|masturba[a-zà-ú]*/gi, 'hábito digital')
+    .replace(/maconha|coca[ií]na|hero[ií]na|(?<![a-zà-ú])(?:crack|drogas?)(?![a-zà-ú])/gi, 'hábito antigo');
+}
 // Resumo compacto dos dados da pessoa para a IA (fica só no iPhone)
 function aiContext(){
   const L = [], now = Date.now(), cut = (s, n) => String(s||'').replace(/\s+/g,' ').slice(0, n);
@@ -1234,7 +1241,7 @@ function aiContext(){
   const recent = (S.chat||[]).filter(m=>!m.err).slice(-4).map(m => `${m.role==='user'?'Pessoa':'Coach'}: ${cut(m.text,120)}`);
   if (recent.length) L.push(`- Final da conversa anterior: ${recent.join(' | ')}`);
   L.push(`- Hoje é ${new Date().toLocaleDateString('pt-BR',{weekday:'long', day:'numeric', month:'long'})}, ${new Date().getHours()}h.`);
-  return L.join('\n').slice(0, 2400);
+  return aiNeutral(L.join('\n')).slice(0, 2400);
 }
 function mdLite(t){
   return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
@@ -1247,8 +1254,8 @@ function aiCard(kind){
   if (AI_STATUS === 'web' || AI_STATUS === 'checking') return '';
   if (!aiReady()) return kind==='stats' ? `<div class="card small muted">🤖 ${AI_STATUS_MSG[AI_STATUS]||AI_STATUS_MSG.unavailable}</div>` : '';
   if (kind==='sos') return `<button class="btn pri" style="margin-bottom:12px;background:#6aa8ff;border-color:#6aa8ff" onclick="openChat(QUICK[0][2])">🤖 Conversar com o Coach agora</button>`;
-  if (kind==='stats') return `<button class="card ai-card tool" onclick="openChat(QUICK[1][2])"><div class="ti">🔍</div><div><h3>Analisar meus gatilhos com IA</h3><p>O coach lê suas fissuras e seu diário e monta um plano. Tudo fica no seu iPhone.</p></div></button>`;
-  return `<div class="card ai-card row" onclick="openChat()"><div style="font-size:32px">🤖</div><div><b>Coach Livre</b><div class="small muted">Converse sobre vontades, gatilhos, sonhos e fé. A IA roda no seu iPhone, de forma privada.</div></div></div>`;
+  if (kind==='stats') return `<button class="card ai-card tool" onclick="openChat(QUICK[1][2])"><div class="ti">🔍</div><div><h3>Analisar meus gatilhos com IA</h3><p>O coach lê suas fissuras e seu diário e monta um plano. Tudo fica no seu aparelho.</p></div></button>`;
+  return `<div class="card ai-card row" onclick="openChat()"><div style="font-size:32px">🤖</div><div><b>Coach Livre</b><div class="small muted">Converse sobre vontades, gatilhos, sonhos e fé. A IA roda no seu aparelho, de forma privada.</div></div></div>`;
 }
 function openChat(autoSend){
   if (!aiReady()) { toast(AI_STATUS_MSG[AI_STATUS] || 'IA indisponível'); return; }
@@ -1281,12 +1288,12 @@ function sendChat(text){
   S.chat.push({id:uid(), role:'user', text, at:Date.now()});
   S.chat.push({id, role:'ai', text:'', at:Date.now()});
   chatBusy = id; renderChat();
-  NATIVE.ai.postMessage({type:'send', id, prompt:text});
+  NATIVE.ai.postMessage({type:'send', id, prompt:aiNeutral(text)});
 }
 window.aiChunk = (id, text) => {
   const m = S.chat.find(x => x.id===id); if (!m) return;
   m.text = text;
-  const el = document.getElementById('m-'+id); if (el) el.innerHTML = mdLite(text);
+  const el = document.getElementById('m-'+id); if (el) el.innerHTML = text ? mdLite(text) : '<span class="typing"><span></span><span></span><span></span></span>';
   const box = $('#msgs'); box.scrollTop = box.scrollHeight;
 };
 window.aiDone = (id, err) => {

@@ -1,7 +1,7 @@
 import WidgetKit
 import SwiftUI
 
-private let appGroup = "group.com.livreapp.livre"
+private let appGroup = Bundle.main.object(forInfoDictionaryKey: "LivreAppGroup") as? String ?? "group.com.livreapp.livre"
 private let dayMs = 86_400_000.0
 
 /// Dados enviados pelo app (ver syncWidget() no index.html).

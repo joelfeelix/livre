@@ -5,7 +5,7 @@ import UserNotifications
 import WidgetKit
 
 /// Grupo compartilhado entre o app e o widget.
-let appGroup = "group.com.livreapp.livre"
+let appGroup = Bundle.main.object(forInfoDictionaryKey: "LivreAppGroup") as? String ?? "group.com.livreapp.livre"
 
 @main
 struct LivreApp: App {
@@ -16,6 +16,7 @@ struct LivreApp: App {
                 .background(Color(red: 15/255, green: 20/255, blue: 25/255))
                 .preferredColorScheme(.dark)
         }
+        .defaultSize(width: 620, height: 880)
     }
 }
 
@@ -111,6 +112,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         webView.load(URLRequest(url: URL(string: "\(BundleSchemeHandler.scheme)://app/index.html")!))
     }
 
+    #if targetEnvironment(macCatalyst)
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard let scene = view.window?.windowScene else { return }
+        scene.title = "Livre"
+        scene.sizeRestrictions?.minimumSize = CGSize(width: 420, height: 640)
+    }
+    #endif
+
     // MARK: Mensagens do JavaScript
     func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
         switch message.name {
@@ -123,6 +133,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             try? content.write(to: tmp, atomically: true, encoding: .utf8)
             let ac = UIActivityViewController(activityItems: [tmp], applicationActivities: nil)
             ac.popoverPresentationController?.sourceView = view
+            ac.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
             present(ac, animated: true)
         case "reminders":
             guard let body = message.body as? [String: Any] else { return }

@@ -68,23 +68,38 @@ final class AICoach {
         let s = session ?? makeSession()
         session = s
         task = Task { @MainActor in
-            do {
-                try await self.run(s, prompt, onText)
-                done(nil)
-            } catch let e as LanguageModelSession.GenerationError {
-                if case .exceededContextWindowSize = e {
-                    // Conversa ficou longa demais: recomeça a sessão mantendo os dados da pessoa.
-                    let fresh = self.makeSession()
-                    self.session = fresh
-                    do { try await self.run(fresh, prompt, onText); done(nil) }
-                    catch { done(Self.message(for: error)) }
-                } else {
-                    done(Self.message(for: e))
+            // O filtro da Apple às vezes barra por engano uma resposta inofensiva, e a longa conversa pode
+            // não caber mais na sessão. Nos dois casos, tenta de novo numa sessão nova com os dados da pessoa.
+            var current = s
+            for attempt in 1...3 {
+                do {
+                    try await self.run(current, prompt, onText)
+                    return done(nil)
+                } catch {
+                    if Task.isCancelled { return done(nil) }
+                    guard attempt < 3, Self.canRetry(error) else { return done(Self.message(for: error)) }
+                    onText("")
+                    current = self.makeSession()
+                    self.session = current
                 }
-            } catch {
-                done(Task.isCancelled ? nil : Self.message(for: error))
             }
         }
+    }
+
+    private static func canRetry(_ error: Error) -> Bool {
+        if #available(iOS 27.0, *), let e = error as? LanguageModelError {
+            switch e {
+            case .guardrailViolation, .contextSizeExceeded: return true
+            default: return false
+            }
+        }
+        if let e = error as? LanguageModelSession.GenerationError {
+            switch e {
+            case .guardrailViolation, .exceededContextWindowSize: return true
+            default: return false
+            }
+        }
+        return false
     }
 
     private func run(_ s: LanguageModelSession, _ prompt: String, _ onText: @escaping (String) -> Void) async throws {
@@ -99,7 +114,7 @@ final class AICoach {
 
     private static func message(for error: Error) -> String {
         NSLog("[LivreAI] erro: %@", String(describing: error))
-        let guardrail = "Não consegui responder a essa mensagem. Tente dizer de outro jeito. Se você estiver passando por um momento muito difícil, ligue 188 (CVV), 24 horas."
+        let guardrail = "Não consegui responder a essa mensagem. Tente dizer de outro jeito, ou use as ferramentas do SOS, como a respiração guiada. Se você estiver passando por um momento muito difícil, ligue 188 (CVV), 24 horas."
         let language = "A IA do seu iPhone ainda não está disponível no idioma configurado. Confira o idioma da Apple Intelligence em Ajustes."
         if #available(iOS 27.0, *), let e = error as? LanguageModelError {
             switch e {

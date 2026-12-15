@@ -18,3 +18,15 @@ Abra no celular e use "Adicionar à Tela de Início" para instalar.
 ## App iOS (TestFlight)
 
 O projeto do Xcode está na pasta [`ios/`](ios/). Inclui widget para a tela de início e lembretes por notificação. Veja o passo a passo em [ios/TESTFLIGHT.md](ios/TESTFLIGHT.md).
+
+## App de Mac
+
+O mesmo projeto gera a versão de Mac (Mac Catalyst), com widget e coach de IA:
+
+```
+cd ios && xcodebuild -project Livre.xcodeproj -scheme Livre -configuration Release \
+  -destination 'generic/platform=macOS,variant=Mac Catalyst' -derivedDataPath build build
+```
+
+No Mac a assinatura é local (time `WKFGRN864C`) e o App Group usa o prefixo do time. Para outra conta,
+troque o time nas linhas `[sdk=macosx*]` do `ios/project.yml`. Nada disso afeta a versão do iPhone.
