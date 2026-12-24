@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Livre: Vença Vícios",
+    "slug": "livre",
+    "owner": "cristhianghost",
+    "ios": {
+      "bundleIdentifier": "com.cristhiandev.livre"
+    }
+  }
+}

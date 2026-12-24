@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "Contador" : { "localizations" : {
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Counter" } },
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Contador" } } } },
+    "Quantos dias você está livre, com a afirmação do dia." : { "localizations" : {
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "How many days you've been free, with the affirmation of the day." } },
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuántos días llevas libre, con la afirmación del día." } } } },
+    "Afirmação do dia" : { "localizations" : {
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Affirmation of the day" } },
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Afirmación del día" } } } },
+    "Uma afirmação nova todo dia na sua tela." : { "localizations" : {
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "A new affirmation on your screen every day." } },
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Una afirmación nueva cada día en tu pantalla." } } } }
+  },
+  "version" : "1.0"
+}

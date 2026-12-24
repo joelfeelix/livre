@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To take photos for your Dream Map." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para tomar fotos para tu Mapa de Sueños." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para tirar fotos para o seu Mapa dos Sonhos." } }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To choose photos for your Dream Map." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para elegir fotos para tu Mapa de Sueños." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para escolher fotos para o seu Mapa dos Sonhos." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

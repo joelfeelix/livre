@@ -1,0 +1,10 @@
+build/
+ios/build/
+DerivedData/
+xcuserdata/
+*.ipa
+*.dSYM.zip
+submit/node_modules/
+.env
+.env.*
+!.env.example

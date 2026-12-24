@@ -5,7 +5,7 @@ import UserNotifications
 import WidgetKit
 
 /// Grupo compartilhado entre o app e o widget.
-let appGroup = Bundle.main.object(forInfoDictionaryKey: "LivreAppGroup") as? String ?? "group.com.livreapp.livre"
+let appGroup = Bundle.main.object(forInfoDictionaryKey: "LivreAppGroup") as? String ?? "group.com.cristhiandev.livre"
 
 @main
 struct LivreApp: App {
@@ -77,11 +77,29 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         return String(data: json, encoding: .utf8) ?? "{}"
     }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { .default }
+
+    /// Cor de fundo que acompanha o tema escolhido no app (claro, escuro ou do sistema).
+    private let pageBG = UIColor { t in
+        t.userInterfaceStyle == .light ? UIColor(red: 245/255, green: 247/255, blue: 246/255, alpha: 1)
+                                       : UIColor(red: 15/255, green: 20/255, blue: 25/255, alpha: 1)
+    }
+
+    private func applyTheme(_ theme: String) {
+        let style: UIUserInterfaceStyle = theme == "light" ? .light : theme == "system" ? .unspecified : .dark
+        view.window?.overrideUserInterfaceStyle = style
+        overrideUserInterfaceStyle = style
+        UserDefaults.standard.set(theme, forKey: "livre.theme")
+        setNeedsStatusBarAppearanceUpdate()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let bg = UIColor(red: 15/255, green: 20/255, blue: 25/255, alpha: 1)
+        let bg = pageBG
+        overrideUserInterfaceStyle = { switch UserDefaults.standard.string(forKey: "livre.theme") ?? "dark" {
+            case "light": return .light
+            case "system": return .unspecified
+            default: return .dark } }()
         view.backgroundColor = bg
 
         let config = WKWebViewConfiguration()
@@ -95,6 +113,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         ucc.add(LeakAvoider(self), name: "widget")
         ucc.add(LeakAvoider(self), name: "photo")
         ucc.add(LeakAvoider(self), name: "ai")
+        ucc.add(LeakAvoider(self), name: "theme")
         let saved = (try? String(contentsOf: storeURL, encoding: .utf8)) ?? "null"
         let js = "window.__LIVRE_NATIVE = \(saved.isEmpty ? "null" : saved); window.__LIVRE_PHOTOS = \(savedPhotosJSON());"
         ucc.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -124,6 +143,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     // MARK: Mensagens do JavaScript
     func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
         switch message.name {
+        case "theme":
+            if let t = message.body as? String { applyTheme(t) }
         case "store":
             if let json = message.body as? String { try? json.write(to: storeURL, atomically: true, encoding: .utf8) }
         case "share":

@@ -22,7 +22,7 @@ Os dados ficam salvos no aparelho, com uma cópia de segurança em Documentos/li
    - Em **Team**, escolha a sua conta de desenvolvedor.
    - Se o Xcode reclamar do **Bundle Identifier**, troque por um seu, mantendo o padrão:
      app `com.seunome.livre` e widget `com.seunome.livre.widget`.
-   - Em **App Groups**, o grupo `group.com.livreapp.livre` já vem marcado. Se trocou o Bundle ID,
+   - Em **App Groups**, o grupo `group.com.cristhiandev.livre` já vem marcado. Se trocou o Bundle ID,
      troque também o grupo (ex.: `group.com.seunome.livre`) nos dois targets **e** nos arquivos
      `ios/Livre/LivreApp.swift` e `ios/LivreWidget/LivreWidget.swift` (constante `appGroup`).
      É esse grupo que deixa o widget ler os dados do app.
@@ -36,7 +36,7 @@ Os dados ficam salvos no aparelho, com uma cópia de segurança em Documentos/li
    - **Teste externo** (qualquer e-mail): precisa de uma revisão rápida da Apple, geralmente em 1 dia.
 
 ## Atualizar o app
-Edite o `index.html` na raiz do repositório. Na hora de compilar, o Xcode copia ele automaticamente
+Edite o `index.html` (e o `i18n.js`, com as traduções) na raiz do repositório. Na hora de compilar, o Xcode copia ele automaticamente
 (`ios/sync-web.sh`). Antes de cada novo envio, aumente o **Build** (Signing → General → Identity).
 
 ## Se mudar o project.yml
