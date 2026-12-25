@@ -28,14 +28,5 @@ cd ios && xcodebuild -project Livre.xcodeproj -scheme Livre -configuration Relea
   -destination 'generic/platform=macOS,variant=Mac Catalyst' -derivedDataPath build build
 ```
 
-Conta: Team `365BNNQVN9` (Cristhian), bundles `com.cristhiandev.livre` e `com.cristhiandev.livre.widget`,
-App Group `group.com.cristhiandev.livre` (no Mac, `365BNNQVN9.com.cristhiandev.livre`). Tudo em `ios/project.yml`.
-
-## Idiomas e aparência
-
-Português é o padrão; inglês e espanhol em **Progresso › Preferências** (o `i18n.js` traduz a tela na hora,
-sem mudar os dados). Aparência: Sistema, Claro ou Escuro (padrão: Escuro, o visual original).
-
-## TestFlight
-
-`ios/scripts/bump-build.sh` e a pasta `submit/` (EAS). Ver `roadmap.md`.
+No Mac a assinatura é local (time `WKFGRN864C`) e o App Group usa o prefixo do time. Para outra conta,
+troque o time nas linhas `[sdk=macosx*]` do `ios/project.yml`. Nada disso afeta a versão do iPhone.

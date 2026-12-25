@@ -11,10 +11,6 @@
 		49A69E6E27CE1CC5990EAC33 /* LivreWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8F6B741F1F5AD01412CD88 /* LivreWidget.swift */; };
 		5D7E0632BAA26D14A33C061F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DC779F7BB398999A69434F6F /* Assets.xcassets */; };
 		7B0833B959DEDF4C1DDF9FB2 /* LivreApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDBCC8360A01FCB151FCB46 /* LivreApp.swift */; };
-		9A62B1F29FC5B63E44607369 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 42B846494FAA8FF1ED79D997 /* Localizable.xcstrings */; };
-		9F6AFE424797E60D56B1E54D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 45D63D261A9FF6AC8C795AFC /* InfoPlist.xcstrings */; };
-		C91984B4EE1A09FC982BB9BE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C518467E7D8196BA15948BDF /* PrivacyInfo.xcprivacy */; };
-		E9EE23A4317A17CE7BF42EDA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4349DED6567B31D513D6BD06 /* PrivacyInfo.xcprivacy */; };
 		ED4B30DB38FAFFB566812799 /* web in Resources */ = {isa = PBXBuildFile; fileRef = F1847FB8C0E5AE7A2B003AF0 /* web */; };
 		F96A0246139E746FE6031B34 /* LivreWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3F94E21249C0F5F3086F333E /* LivreWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -49,12 +45,8 @@
 		1F8F6B741F1F5AD01412CD88 /* LivreWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivreWidget.swift; sourceTree = "<group>"; };
 		35D003332AF026370697959F /* LivreWidget-Mac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "LivreWidget-Mac.entitlements"; sourceTree = "<group>"; };
 		3F94E21249C0F5F3086F333E /* LivreWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LivreWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		42B846494FAA8FF1ED79D997 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		4349DED6567B31D513D6BD06 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		45D63D261A9FF6AC8C795AFC /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A3E3C9C94F3C3A449986716D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BD5F77F11CD9B7EE6062B41D /* Livre.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Livre.entitlements; sourceTree = "<group>"; };
-		C518467E7D8196BA15948BDF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C5842D6BADC1B2DF0F312879 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D53D90C20B163F5AB2B50C68 /* AICoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICoach.swift; sourceTree = "<group>"; };
 		DC779F7BB398999A69434F6F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -71,8 +63,6 @@
 				35D003332AF026370697959F /* LivreWidget-Mac.entitlements */,
 				0981F08CBFF4E5DEAC77BED1 /* LivreWidget.entitlements */,
 				1F8F6B741F1F5AD01412CD88 /* LivreWidget.swift */,
-				42B846494FAA8FF1ED79D997 /* Localizable.xcstrings */,
-				4349DED6567B31D513D6BD06 /* PrivacyInfo.xcprivacy */,
 			);
 			path = LivreWidget;
 			sourceTree = "<group>";
@@ -83,11 +73,9 @@
 				D53D90C20B163F5AB2B50C68 /* AICoach.swift */,
 				DC779F7BB398999A69434F6F /* Assets.xcassets */,
 				C5842D6BADC1B2DF0F312879 /* Info.plist */,
-				45D63D261A9FF6AC8C795AFC /* InfoPlist.xcstrings */,
 				E369A5F3F79899BF61E5282E /* Livre-Mac.entitlements */,
 				BD5F77F11CD9B7EE6062B41D /* Livre.entitlements */,
 				1CDBCC8360A01FCB151FCB46 /* LivreApp.swift */,
-				C518467E7D8196BA15948BDF /* PrivacyInfo.xcprivacy */,
 				F1847FB8C0E5AE7A2B003AF0 /* web */,
 			);
 			path = Livre;
@@ -119,7 +107,6 @@
 			buildConfigurationList = 52A63DE9CB7C256D9FCCA26C /* Build configuration list for PBXNativeTarget "LivreWidget" */;
 			buildPhases = (
 				265927A56888B980AD01FCE0 /* Sources */,
-				5029D6843A07D5E5FF52380E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -160,26 +147,24 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					90509B7CDE08C632C98455CD = {
-						DevelopmentTeam = 365BNNQVN9;
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					A083EE5BEFB42F8965B189AD = {
-						DevelopmentTeam = 365BNNQVN9;
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
 			buildConfigurationList = 4EA47E01884576A4E704E455 /* Build configuration list for PBXProject "Livre" */;
-			developmentRegion = "pt-BR";
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
-				es,
-				"pt-BR",
 			);
 			mainGroup = B1C9003EC3D97F0D2AED55E1;
 			minimizedProjectReferenceProxies = 1;
@@ -195,22 +180,11 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		5029D6843A07D5E5FF52380E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				9A62B1F29FC5B63E44607369 /* Localizable.xcstrings in Resources */,
-				E9EE23A4317A17CE7BF42EDA /* PrivacyInfo.xcprivacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		F42E4BCA1B277E8085B76A3F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				5D7E0632BAA26D14A33C061F /* Assets.xcassets in Resources */,
-				9F6AFE424797E60D56B1E54D /* InfoPlist.xcstrings in Resources */,
-				C91984B4EE1A09FC982BB9BE /* PrivacyInfo.xcprivacy in Resources */,
 				ED4B30DB38FAFFB566812799 /* web in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -282,7 +256,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cristhiandev.livre;
+				PRODUCT_BUNDLE_IDENTIFIER = com.livreapp.livre;
 				PRODUCT_NAME = Livre;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -301,7 +275,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cristhiandev.livre.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.livreapp.livre.widget;
 				PRODUCT_NAME = LivreWidget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -321,7 +295,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cristhiandev.livre.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.livreapp.livre.widget;
 				PRODUCT_NAME = LivreWidget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -344,7 +318,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cristhiandev.livre;
+				PRODUCT_BUNDLE_IDENTIFIER = com.livreapp.livre;
 				PRODUCT_NAME = Livre;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -389,11 +363,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				DEVELOPMENT_TEAM = 365BNNQVN9;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 365BNNQVN9;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = WKFGRN864C;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -405,8 +379,8 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LIVRE_APP_GROUP = group.com.cristhiandev.livre;
-				"LIVRE_APP_GROUP[sdk=macosx*]" = 365BNNQVN9.com.cristhiandev.livre;
+				LIVRE_APP_GROUP = group.com.livreapp.livre;
+				"LIVRE_APP_GROUP[sdk=macosx*]" = WKFGRN864C.com.livreapp.livre;
 				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -457,11 +431,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				DEVELOPMENT_TEAM = 365BNNQVN9;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 365BNNQVN9;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = WKFGRN864C;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -479,8 +453,8 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LIVRE_APP_GROUP = group.com.cristhiandev.livre;
-				"LIVRE_APP_GROUP[sdk=macosx*]" = 365BNNQVN9.com.cristhiandev.livre;
+				LIVRE_APP_GROUP = group.com.livreapp.livre;
+				"LIVRE_APP_GROUP[sdk=macosx*]" = WKFGRN864C.com.livreapp.livre;
 				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;

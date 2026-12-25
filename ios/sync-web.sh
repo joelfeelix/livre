@@ -5,6 +5,6 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$DIR/.."
 DST="$DIR/Livre/web"
 mkdir -p "$DST"
-for f in index.html i18n.js manifest.json icon.svg icon-192.png icon-512.png; do
+for f in index.html manifest.json icon.svg icon-192.png icon-512.png; do
   cp "$SRC/$f" "$DST/$f"
 done
