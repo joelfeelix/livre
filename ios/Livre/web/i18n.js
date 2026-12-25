@@ -640,7 +640,7 @@
     [/^intensidade (\d+)\/10$/, m => lang === 'en' ? `intensity ${m[1]}/10` : `intensidad ${m[1]}/10`],
     [/^🌊 Fissura(.*)$/, m => (lang === 'en' ? '🌊 Craving' : '🌊 Antojo') + m[1]],
     [/^↺ Recaída(.*)$/, m => (lang === 'en' ? '↺ Relapse' : '↺ Recaída') + m[1]],
-    [/^Sequência de (.+?) encerrada\.$/, m => lang === 'en' ? `Streak of ${trDur(m[1]) || m[1]} ended.` : `Racha de ${trDur(m[1]) || m[1]} terminada.`],
+    [/^Sequência de (.+?) encerrada\.$/, m => lang === 'en' ? `${trDur(m[1]) || m[1]} streak ended.` : `Racha de ${trDur(m[1]) || m[1]} terminada.`],
   ];
 
   /* Traduz um texto (já sem espaços nas pontas). Devolve o próprio texto se não souber. */
@@ -653,7 +653,7 @@
     let m = t.match(/^“([\s\S]+)”$/);
     if (m && D.has(m[1])) return `“${D.get(m[1])}”`;
     // emoji / símbolo antes ou depois
-    m = t.match(/^([^\p{L}\p{N}“"]+?)\s*([\p{L}\p{N}“"][\s\S]*)$/u);
+    m = t.match(/^([^\p{L}\p{N}“"]+?)\s*([\p{L}“"][\s\S]*)$/u);
     if (m) { const r = core(m[2]); if (r !== m[2]) return m[1] + (/\s$/.test(m[1]) ? '' : ' ') + r; }
     m = t.match(/^([\s\S]*[\p{L}\p{N}.!?)])\s*([^\p{L}\p{N}]+)$/u);
     if (m && D.has(m[1])) return D.get(m[1]) + ' ' + m[2].trim();
