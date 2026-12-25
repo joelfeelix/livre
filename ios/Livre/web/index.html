@@ -1478,6 +1478,7 @@ function exportData(){
 }
 function importData(inp){
   const f = inp.files[0]; if(!f) return;
+  if (f.size > 80e6) { toast('Arquivo inválido'); inp.value=''; return; }
   const r = new FileReader();
   r.onload = async () => { try { const d = JSON.parse(r.result); if(!d.habits) throw 0; if(!confirm('Substituir os dados atuais pelo backup?')) return; const photos = d.photos || {}; delete d.photos; S = {urges:[], journal:[], pledges:{}, ...d}; ensureAff(); for (const id in photos) await phPut(id, photos[id]); save(); syncReminders(); toast('Backup restaurado'); go('home'); } catch(e){ toast('Arquivo inválido'); } };
   r.readAsText(f); inp.value='';
